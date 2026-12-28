@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'; connect-src 'none'">
+  <title>Overlap • Instagram connections</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="assets/mark.svg">
+</head>
+<body>
+<header>
+  <div class="wrap top">
+    <div class="brand"><img src="assets/mark.svg" width="38" height="38" alt="">Overlap</div>
+    <nav aria-label="Views">
+      <button data-page="overview"><i data-icon="LayoutDashboard"></i>Overview</button>
+      <button data-page="changes"><i data-icon="History"></i>Changes</button>
+      <button data-page="saved"><i data-icon="Bookmark"></i>Saved</button>
+    </nav>
+    <div class="actions">
+      <button class="quiet" id="privacy" aria-label="Local processing details"><i data-icon="LockKeyhole"></i><span>Local only</span></button>
+      <button class="primary" id="upload"><i data-icon="Upload"></i> Import data</button>
+    </div>
+  </div>
+</header>
+<main class="wrap">
+  <div class="heading">
+    <h1 id="title"></h1>
+    <span id="source"></span>
+    <button id="reset" class="outline" hidden><i data-icon="Trash2"></i>Clear data</button>
+  </div>
+  <div id="summary"></div>
+  <section id="directory">
+    <div class="toolbar">
+      <h2 id="listTitle">Accounts</h2>
+      <label class="search"><i data-icon="Search"></i><input type="search" id="search" placeholder="Search usernames" aria-label="Search usernames"></label>
+      <label class="outline sort"><i data-icon="ArrowUpDown"></i><span id="sortName">Sort</span>
+        <select id="sort" aria-label="Sort accounts">
+          <option value="default">Default order</option><option value="az">A to Z</option><option value="za">Z to A</option>
+        </select>
+      </label>
+      <button class="outline" id="export"><i data-icon="Download"></i>Export CSV</button>
+    </div>
+    <div class="tabs" id="tabs" role="group" aria-label="Filter accounts"></div>
+    <div id="rows"></div>
+    <div class="pager"><span id="count" role="status"></span>
+      <button class="outline" id="prev" aria-label="Previous page"><i data-icon="ChevronLeft"></i></button>
+      <button class="outline" id="next" aria-label="Next page"><i data-icon="ChevronRight"></i></button>
+    </div>
+  </section>
+  <footer>Overlap &nbsp; / &nbsp; Independent Instagram export analyzer <button class="quiet" id="help"><i data-icon="CircleHelp"></i>How to import</button></footer>
+</main>
+<dialog id="importer">
+  <button class="close" aria-label="Close"><i data-icon="X"></i></button>
+  <h2>Import Instagram data</h2>
+  <p>Request an <b>all-time JSON export</b> of Followers and following in Instagram’s Accounts Center. Unzip the download and open the <b>followers_and_following</b> folder.</p>
+  <p>For each snapshot, select <b>following.json</b> and <b>all followers_*.json</b> files together. Include every part to avoid incomplete results.</p>
+  <label class="drop"><i data-icon="Files"></i>Current export<input type="file" multiple accept=".json" id="current"><small>Choose files or drop them here</small></label>
+  <label class="drop"><i data-icon="History"></i>Earlier export (optional)<input type="file" multiple accept=".json" id="earlier"><small>Compare the same account at two points in time</small></label>
+  <button id="removeEarlier" hidden>Remove earlier export</button>
+  <div id="error" role="alert"></div>
+  <p class="note">Importing replaces this session’s data and saved list. Files stay on this device.</p>
+  <button class="primary" id="analyze">Analyze connections <i data-icon="ArrowRight"></i></button>
+</dialog>
+<dialog id="info">
+  <button class="close" aria-label="Close"><i data-icon="X"></i></button>
+  <h2>Local only</h2>
+  <p>Overlap reads files in this tab. It has no login, analytics or server. Bookmarks last until you reload, replace or clear your data.</p>
+  <p>CSV downloads stay on your device. Opening an imported account’s profile takes you to Instagram. Overlap never follows or unfollows anyone.</p>
+</dialog>
+<script src="assets/icons.js"></script>
+<script src="analysis.js"></script>
+<script src="demo.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
