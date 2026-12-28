@@ -57,7 +57,10 @@
   <p>For each snapshot, select <b>following.json</b> and <b>all followers_*.json</b> files together. Include every part to avoid incomplete results.</p>
   <label class="drop"><i data-icon="Files"></i>Current export<input type="file" multiple accept=".json" id="current"><small>Choose files or drop them here</small></label>
   <label class="drop"><i data-icon="History"></i>Earlier export (optional)<input type="file" multiple accept=".json" id="earlier"><small>Compare the same account at two points in time</small></label>
-  <button id="removeEarlier" hidden>Remove earlier export</button>
+  <div class="import-actions">
+    <button class="outline" id="swapExports" type="button" disabled>Swap exports</button>
+    <button id="removeEarlier" type="button" hidden>Remove earlier export</button>
+  </div>
   <div id="error" role="alert"></div>
   <p class="note">Importing replaces this session’s data and saved list. Files stay on this device.</p>
   <button class="primary" id="analyze">Analyze connections <i data-icon="ArrowRight"></i></button>

@@ -182,6 +182,7 @@ function assign(id,files) {
     id==='current'?'Choose files or drop them here':'Compare the same account at two points in time';
   $(id).parentNode.classList.toggle('ready',!!files.length);
   $('removeEarlier').hidden=!inputs.earlier?.length;
+  $('swapExports').disabled=!(inputs.current?.length && inputs.earlier?.length);
   $('error').textContent='';
 }
 for (const id of ['current','earlier']) {
@@ -195,6 +196,13 @@ for (const id of ['current','earlier']) {
     assign(id,e.dataTransfer.files);
   };
 }
+$('swapExports').onclick=()=>{
+  const current=inputs.current, earlier=inputs.earlier;
+  $('current').value='';
+  $('earlier').value='';
+  assign('current',earlier);
+  assign('earlier',current);
+};
 $('removeEarlier').onclick=()=>{$('earlier').value='';assign('earlier',[])};
 function openImport(){ $('importer').showModal(); }
 $('help').onclick=$('upload').onclick=openImport;
