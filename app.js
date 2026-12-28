@@ -81,7 +81,8 @@ function go(view) {
       return;
     }
   } else {
-    $('summary').innerHTML = page==='overview' ? overview() : '<p>Bookmarked for this session. Export a CSV before you leave to keep a copy.</p>';
+    $('summary').innerHTML = page==='overview' ? overview() :
+      '<div class="saved-summary"><p>Bookmarked for this session. Export a CSV before you leave to keep a copy.</p><button class="outline" id="clearSaved">Clear saved</button></div>';
   }
   $('sort').value='default';
   $('sortName').textContent='Sort';
@@ -114,6 +115,7 @@ function render() {
     if ($('sort').value==='za') filtered.reverse();
   }
   if (offset>=filtered.length) offset=Math.max(0,Math.floor((filtered.length-1)/pageSize)*pageSize);
+  if (page==='saved') $('clearSaved').hidden=!saved.size;
   $('export').disabled=!filtered.length;
   $('prev').disabled=offset===0;
   $('next').disabled=offset+pageSize>=filtered.length;
@@ -150,6 +152,11 @@ document.addEventListener('click',event=>{
     saved.has(save) ? saved.delete(save) : saved.add(save);
     render();
     document.querySelector(`[data-save="${save}"]`)?.focus({preventScroll:true});
+  }
+  if (button.id==='clearSaved' && confirm('Remove all saved accounts from this session?')) {
+    saved.clear();
+    choose('all');
+    document.querySelector('[data-page="saved"]').focus({preventScroll:true});
   }
   if (button.matches('.close')) button.closest('dialog').close();
 });

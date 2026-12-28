@@ -16,7 +16,7 @@ Open `index.html` in a modern browser. No package installation is required. Try 
 1. Request **Followers and following** in **JSON** format for **All time** using Instagram's export option in Accounts Center. Extract the downloaded archive.
 2. Select **Import data**. In the current export box, choose `following.json` and every `followers_*.json` file together. They are typically under `connections/followers_and_following`. Single unnumbered files are also supported. Use the original filenames.
 3. Optionally select a second complete export of the same account in the earlier box. You choose the order and can use **Swap exports** to reverse it. The app cannot verify account identity, chronology, or whether the final part is missing.
-4. Choose **Analyze connections**. Use **Changes** to compare snapshots, **Saved** to review bookmarks, or **Export CSV** to download all rows matching the current filters and sort order.
+4. Choose **Analyze connections**. Use **Changes** to compare snapshots, **Saved** to review or clear bookmarks, or **Export CSV** to download all rows matching the current filters and sort order.
 
 Bookmarks and imported records last only for the current session. Reloading or clearing data returns you to the demo. Opening a profile link visits Instagram. CSV files may contain personal information. Keep them and all exports outside this repository.
 
